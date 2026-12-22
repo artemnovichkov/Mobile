@@ -6,6 +6,8 @@ name: Store Media
 # and the preview videos. store/render frames everything into the store-media
 # artifact; upload it to the stores by hand.
 on:
+  push:
+    branches: [hinge-action-test]
   workflow_dispatch:
     inputs:
       media:
@@ -96,7 +98,7 @@ jobs:
       - name: Capture
         working-directory: store
         env:
-          MEDIA: ${{ inputs.media }}
+          MEDIA: screenshots
         run: |
           devices="iphone-duo"
           media=screenshots
