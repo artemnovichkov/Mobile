@@ -23,7 +23,7 @@ permissions: {}
 jobs:
   ios:
     name: Capture iOS
-    runs-on: blacksmith-6vcpu-macos-27
+    runs-on: xcode-27
     permissions:
       contents: read
     timeout-minutes: 150
@@ -122,7 +122,7 @@ jobs:
 
   android:
     name: Capture Android
-    if: inputs.media != 'video'
+    if: false
     runs-on: blacksmith-8vcpu-ubuntu-2404
     permissions:
       contents: read
@@ -199,7 +199,7 @@ jobs:
   render:
     name: Render
     needs: [ios, android]
-    if: ${{ !cancelled() && (needs.ios.result == 'success' || needs.android.result == 'success') }}
+    if: false
     runs-on: blacksmith-8vcpu-ubuntu-2404
     permissions:
       contents: read
